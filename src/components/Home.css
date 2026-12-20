@@ -85,83 +85,52 @@ h1 {
     transform 0.2s ease-in-out;
 }
 
+/* Keep the résumé summary in flow, including on short desktop screens. */
+.Home > div:first-child {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.Home .intro {
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.Home .intro .text { width: min(90%, 820px); }
+.Home .scrambled-text-demo { margin: 16px auto; }
+.Home .scrambled-text-demo p {
+  font: 400 clamp(1rem, 1.25vw, 1.2rem)/1.55 Arial, sans-serif;
+  text-wrap: pretty;
+}
+
+@media (min-width: 769px) {
+  .Home .poster-name { top: clamp(200px, 36vh, 325px); }
+}
+
 @media (max-width: 768px) {
-  .intro {
-    padding: 18px 16px;
-    font-size: 1rem;
+  .Home .intro { font-size: 1rem; }
+  .Home .intro .poster-name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: min(30vw, 9rem);
+    line-height: .83;
+    letter-spacing: 0;
+    transform: translateX(max(-15vw, -72px));
   }
 
-  .img {
-    width: min(100%, 340px);
-    height: clamp(300px, 52svh, 460px);
-    background-size: 82% auto;
+  /* The portrait PNG includes transparent space above the head. */
+  .Home .intro .img {
+    width: 100%;
+    height: min(125vw, 600px);
+    background-size: auto 130%;
+    background-position: calc(50% + min(10vw, 48px)) bottom;
   }
-
-  .poster-name {
-    top: 34%;
-    font-size: clamp(4rem, 19vw, 8rem);
-  }
-
-  .text {
-    width: min(100%, 620px);
-  }
-
-  .text p {
-    font-size: clamp(0.9rem, 3.5vw, 1.15rem) !important;
-    line-height: 1.45;
-  }
-}
-
-@media (max-width: 480px) {
-  .intro {
-    padding: 18px 16px;
-    font-size: 1rem;
-  }
-
-  .img {
-    width: min(100%, 390px);
-    height: 380px;
-    background-size: 82% auto;
-  }
-
-  .poster-name {
-    top: 34%;
-    font-size: clamp(4rem, 22vw, 6rem);
-  }
-
-  .text {
-    width: min(100%, 620px);
-  }
-
-  .text p {
-    font-size: clamp(0.9rem, 3.5vw, 1.15rem) !important;
-    line-height: 1.45;
-  }
-}
-
-@media (max-width: 380px) {
-  .intro {
-    padding: 18px 16px;
-    font-size: 1rem;
-  }
-
-  .img {
-    width: min(100%, 340px);
-    height: clamp(300px, 52svh, 460px);
-    background-size: 82% auto;
-  }
-
-  .poster-name {
-    top: 34%;
-    font-size: clamp(4rem, 19vw, 8rem);
-  }
-
-  .text {
-    width: min(100%, 620px);
-  }
-
-  .text p {
-    font-size: clamp(0.9rem, 3.5vw, 1.15rem) !important;
-    line-height: 1.45;
+  .Home .intro .text { width: min(100%, 34rem); }
+  #root .Home .scrambled-text-demo p {
+    font-size: clamp(1rem, 4.35vw, 1.125rem) !important;
+    text-align: left;
   }
 }

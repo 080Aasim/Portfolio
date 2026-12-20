@@ -33,7 +33,9 @@ function Home() {
       <div className="intro z-10">
         {/* <img src="/src/assets/aasim.png" alt="" className="img" /> */}
         <div className="poster-name" aria-hidden="true">
-          AASIM 
+          {"AASIM".split("").map((letter, index) => (
+            <span key={index}>{letter}</span>
+          ))}
         </div>
         <div className="img backImg"></div>
         <div className="text">
@@ -45,8 +47,7 @@ function Home() {
             scrambleChars=".:"
           >
             <p className=" text-black font-medium text-2xl mt-4">
-              I build robust backend systems and APIs <br /> that make
-              applications fast, reliable, and scalable.
+              Backend Engineer and MCA graduate with hands-on experience building scalable and secure RESTful APIs using Node.js, Express.js, MongoDB, PostgreSQL, and Redis. Experienced in designing systems with JWT authentication, role-based access control, caching, rate limiting, transactions, and payment integrations. Built and deployed backend projects.
             </p>
             {/* <h1 className=" text-black">I’m Aasim, a Full Stack Developer.</h1> */}
           </ScrambledText>
