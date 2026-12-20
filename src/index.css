@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single+Ink:wght@100..900&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -254,4 +255,26 @@
   #root .main .left { width: 100%; justify-content: space-evenly; }
   #root .main .right { gap: 24px; }
   .main a.nlink { font-size: 0.9rem; color: #484052; }
+}
+
+/* Portfolio display type. Keep body copy and navigation independent. */
+#root .Home .poster-name,
+#root .Home .text-pressure-title,
+#root #pro {
+  font-family: "Bitcount Grid Single Ink", monospace !important;
+}
+#root .Home .poster-name {
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+#root #pro { font-weight: 600; }
+@media (min-width: 769px) {
+  #root .Home .text-pressure-title {
+    font-size: clamp(24px, 3.35vw, 42px) !important;
+    line-height: 1.25 !important;
+  }
+}
+@media (max-width: 768px) {
+  #root .Home .poster-name { letter-spacing: 0; }
+  #root .Home .text-pressure-title { line-height: 1.25 !important; }
 }
