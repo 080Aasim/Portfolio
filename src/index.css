@@ -257,7 +257,8 @@
   .main a.nlink { font-size: 0.9rem; color: #484052; }
 }
 
-/* Portfolio display type. Keep body copy and navigation independent. */
+/* Portfolio display type. Share the handwritten face with the home summary. */
+#root .Home .scrambled-text-demo p,
 #root .Home .poster-name,
 #root .Home .text-pressure-title,
 #root #pro {
@@ -268,7 +269,16 @@
   letter-spacing: 0;
 }
 #root #pro { font-weight: 600; }
+#root .Home .scrambled-text-demo p {
+  max-width: 16em !important;
+  text-wrap: balance;
+}
 @media (min-width: 769px) {
+  #root .Home .scrambled-text-demo p {
+    font-size: clamp(24px, 2.1vw, 32px);
+    font-weight: 500;
+    line-height: 1.4;
+  }
   #root .Home .text-pressure-title {
     font-size: clamp(24px, 3.15vw, 38px) !important;
     line-height: 1.5 !important;
