@@ -1,5 +1,6 @@
 import { MdHtml } from "react-icons/md";
-import { FaCss3, FaGithub, FaReact } from "react-icons/fa";
+import { FaCss3, FaGithub, FaReact, FaAws, FaGitAlt, FaCode, FaLock, FaEnvelope,
+  FaUpload, FaCogs, FaServer, FaDatabase, FaTachometerAlt, FaKey } from "react-icons/fa";
 import { RiTailwindCssFill } from "react-icons/ri";
 import { BiLogoMongodb } from "react-icons/bi";
 import { IoLogoJavascript } from "react-icons/io5";
@@ -19,14 +20,24 @@ import { IoLogoVercel } from "react-icons/io5";
 import { SiCloudinary } from "react-icons/si";
 import { SiJsonwebtokens } from "react-icons/si";
 
+import { SiCplusplus, SiLua } from "react-icons/si";
+
 const skills = [
+  { name: "C++", icon: SiCplusplus },
+  { name: "Lua", icon: SiLua },
   { name: "Node.js", icon: DiNodejs },
-  { name: "Express", icon: SiExpress },
+  { name: "Express.js", icon: SiExpress },
+  { name: "REST API design", icon: FaServer },
+  { name: "bcrypt", icon: FaLock },
+  { name: "OAuth", icon: FaKey },
+  { name: "Nodemailer", icon: FaEnvelope },
+  { name: "Multer", icon: FaUpload },
   { name: "MongoDB", icon: BiLogoMongodb },
-  { name: "Postgresql", icon: BiLogoPostgresql },
+  { name: "PostgreSQL", icon: BiLogoPostgresql },
+  { name: "Mongoose", icon: FaDatabase },
   { name: "Redis", icon: DiRedis },
   { name: "Cloudinary", icon: SiCloudinary },
-  { name: "Jsonwebtokens", icon: SiJsonwebtokens },
+  { name: "JWT", icon: SiJsonwebtokens },
   { name: "Docker", icon: FaDocker  },
   { name: "Postman", icon: SiPostman },
   { name: "Render", icon: SiRender },
@@ -35,7 +46,14 @@ const skills = [
   { name: "HTML", icon: MdHtml },
   { name: "CSS", icon: FaCss3 },
   { name: "Tailwind", icon: RiTailwindCssFill },
-  { name: "React", icon: FaReact },
+  { name: "React.js", icon: FaReact },
+  { name: "AWS EC2", icon: FaAws },
+  { name: "AWS S3", icon: FaAws },
+  { name: "AWS RDS", icon: FaAws },
+  { name: "Artillery", icon: FaTachometerAlt },
+  { name: "dotenv", icon: FaCogs },
+  { name: "VS Code", icon: FaCode },
+  { name: "Git", icon: FaGitAlt },
   { name: "GitHub", icon: FaGithub },
 ];
 
