@@ -1,12 +1,47 @@
-# React + Vite
+# Aasim Akhtar | Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[View my portfolio](https://aasimdev-nine.vercel.app/) · [GitHub](https://github.com/080Aasim)
 
-Currently, two official plugins are available:
+I build backend APIs and web applications. This portfolio brings together my projects, the tools I use, and a downloadable résumé.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Featured work
 
-## Expanding the ESLint configuration
+| Project | What it does |
+| --- | --- |
+| [Ledger API](https://github.com/080Aasim/Backend-ledger) | Records debits and credits and calculates account balances from ledger entries. |
+| [Real-Time Leaderboard](https://github.com/080Aasim/real-time-leaderboard) | Tracks scores and ranks players globally and by game. |
+| [Election Management System](https://github.com/080Aasim/election-management-system) | Manages elections, candidates, and voting with separate admin and voter permissions. |
+| [Smart Link API](https://github.com/080Aasim/smart-link-api) | Creates short links, redirects visitors, and tracks clicks. |
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The [Projects page](src/components/Projects.jsx) also links to my e-commerce app, guest house website, shopping cart demo, and cat fact generator.
+
+## How the site works
+
+The portfolio uses React 19, React Router 7, and Vite. Tailwind CSS and component styles handle the layout. A cursor-responsive dot field and animated text add motion to the pages.
+
+| Route | Component | Content |
+| --- | --- | --- |
+| `/` | [Home](src/components/Home.jsx) | Introduction and résumé download |
+| `/Projects` | [Projects](src/components/Projects.jsx) | Project images and links to live demos |
+| `/About` | [About](src/components/About.jsx) | Background, skills, and tools |
+
+## Run locally
+
+Install Node.js and npm, then run the following commands.
+
+~~~sh
+git clone https://github.com/080Aasim/Portfolio.git
+cd Portfolio
+npm install
+npm run dev
+~~~
+
+Open the local URL that Vite prints in the terminal.
+
+## Development commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Check the code with ESLint |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
