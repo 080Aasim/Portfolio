@@ -31,11 +31,26 @@ function Home() {
         />
       </div>
       <div className="intro z-10">
-        {/* <img src="/src/assets/aasim.png" alt="" className="img" /> */}
-        <div className="poster-name" aria-hidden="true">
-          {"AASIM".split("").map((letter, index) => (
-            <span key={index}>{letter}</span>
-          ))}
+        <style>{`
+          @import url('https://fonts.googleapis.com/css2?family=Mukta:wght@800&display=swap');
+          #root .Home .poster-name[lang="hi"] {
+            font-family: 'Mukta', 'Noto Sans Devanagari', sans-serif !important;
+            font-size: min(26vw, 340px);
+            font-weight: 800;
+            line-height: 0.88;
+            white-space: nowrap;
+          }
+          @media (max-width: 768px) {
+            #root .Home .poster-name[lang="hi"] {
+              font-size: min(32vw, 154px);
+              line-height: 1.24;
+              transform: translateX(max(-18vw, -86px));
+            }
+          }
+        `}</style>
+        <div className="poster-name" lang="hi" aria-hidden="true">
+          {/* Keep the vowel sign with its consonant in the vertical layout. */}
+          <span>आ</span><span>सि</span><span>म</span>
         </div>
         <div className="img backImg"></div>
         <div className="text">
