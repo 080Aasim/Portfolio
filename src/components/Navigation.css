@@ -1,14 +1,14 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
 
 .aa-bar {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 50;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 28px 32px 12px;
+  padding: max(12px, env(safe-area-inset-top)) 32px 0;
   font: 400 15px/1.4 Poppins, "Noto Sans Devanagari", sans-serif;
   color: #19191a;
   pointer-events: none;
@@ -56,7 +56,7 @@
 .aa-toggle, #aa-links .aa-contact { display: none; }
 @media (max-width: 1110px) { .aa-info .aa-time { display: none; } }
 @media (max-width: 960px) {
-  .aa-bar { padding: 20px 28px 8px; }
+  .aa-bar { padding: max(10px, env(safe-area-inset-top)) 28px 0; }
   .aa-info { display: none; }
   .aa-nav { width: 100%; justify-content: space-between; padding: 3px 6px; }
   .aa-toggle {
@@ -102,3 +102,15 @@
   .aa-bar *, .aa-bar #aa-links { transition: none !important; }
 }
 
+
+/* Start the dot field at the viewport edge. Reserve space only for content. */
+#root > .Home { padding-top: calc(max(12px, env(safe-area-inset-top)) + 48px); }
+#root #p .projects-section, #root .about .about-content {
+  padding-top: calc(max(12px, env(safe-area-inset-top)) + 72px);
+}
+@media (max-width: 960px) {
+  #root > .Home { padding-top: calc(max(10px, env(safe-area-inset-top)) + 50px); }
+  #root #p .projects-section, #root .about .about-content {
+    padding-top: calc(max(10px, env(safe-area-inset-top)) + 70px);
+  }
+}
