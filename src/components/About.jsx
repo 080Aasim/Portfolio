@@ -83,26 +83,28 @@ function About() {
     function paint() {
       frame = null;
       const h = window.innerHeight;
-      const cutoff = window.innerWidth <= 760 ? .32 : .06;
-      const progress = Math.min(1, Math.max(0, -root.getBoundingClientRect().top / (h * .68)));
+      const mobile = window.innerWidth <= 760;
+      const ease = value => {
+        const t = Math.max(0, Math.min(1, value));
+        return t * t * (3 - 2 * t);
+      };
+      const top = root.getBoundingClientRect().top;
       const positions = rows.map(row => {
         const box = row.getBoundingClientRect();
         return (box.top + box.height / 2) / h;
       });
-      // Track the actual spacing between groups, including wrapped mobile rows.
-      const focus = window.innerWidth <= 760 ? .62 : .5;
-      const next = positions.findIndex(y => y > focus);
-      let index = positions.length - 1;
-      if (next === 0) index = 0;
-      if (next > 0) {
-        index = next - 1 + (focus - positions[next - 1]) / (positions[next] - positions[next - 1]);
-      }
-      root.style.setProperty('--travel', progress);
-      root.style.setProperty('--sway', progress * Math.cos(index * Math.PI));
-      root.style.setProperty('--lift', progress * Math.sin(index * Math.PI));
+      const enter = ease(-top / (h * .48));
+      const exit = ease((.84 - positions.at(-1)) / (mobile ? .24 : .43));
+      root.style.setProperty('--travel', enter);
+      root.style.setProperty('--exit', exit);
+      root.style.setProperty('--heading', ease((.94 - positions[0]) / .23));
+      root.style.setProperty('--intro', 1 - ease(-top / (h * .34)));
       rows.forEach((row, i) => {
         const y = positions[i];
-        row.style.setProperty('--reveal', Math.max(0, Math.min(1, (1.04-y)*4, (y-cutoff)*6)));
+        const arrival = ease((1.03 - y) / .32);
+        const departure = ease(((mobile ? .54 : .3) - y) / (mobile ? .22 : .26));
+        row.style.setProperty('--reveal', arrival * (1 - departure));
+        row.style.setProperty('--arc', Math.pow(Math.max(0, 1 - Math.abs(y - .5) * 2), 2));
       });
     }
     function schedule() {
@@ -128,26 +130,25 @@ function About() {
 .journey .about-strands {
   display: block; inset: 0; margin: auto;
   width: min(58vw, 700px); height: 36svh; opacity: 1;
-  translate: calc(var(--sway,0) * 4vw) calc(var(--lift,0) * 5svh);
-  rotate: calc(var(--sway,0) * -12deg);
   mask-image: radial-gradient(ellipse, black 45%, transparent 72%);
-  transform: translateY(calc(-25svh + var(--travel,0) * 25svh)) scale(calc(1 - var(--travel,0) * .42));
+  transform: translateY(calc(-22svh + var(--travel,0) * 22svh - var(--exit,0) * 21svh)) scale(calc(1.38 - var(--travel,0) * .26));
 }
 #root .journey .about-content {
-  text-align: center; padding: max(175px, 41svh) 0 8svh; min-height: 100svh;
+  opacity: var(--intro,1); text-align: center; padding: max(175px, 44svh) 0 8svh; min-height: 100svh;
 }
 .journey .about-title-effect, .journey .about-intro { margin-inline: auto; }
 .journey .about-links { justify-content: center; }
 .skill-scroll { margin-top: 4svh; cursor: pointer; font: 600 20px 'Edu VIC WA NT Hand', cursive; color: #6333ad; }
 #toolkit {
   position: relative; width: min(1120px, 92%); margin: auto;
-  padding-bottom: 34svh; scroll-margin-top: 90px; color: #171423;
+  padding-bottom: 46svh; scroll-margin-top: 90px; color: #171423;
 }
-#skills-title { text-align: center; font: 600 clamp(38px,5vw,72px)/1.2 'Edu VIC WA NT Hand', cursive; margin-bottom: 6svh; }
+#skills-title { opacity: var(--heading,1); text-align: center; font: 600 clamp(38px,5vw,72px)/1.2 'Edu VIC WA NT Hand', cursive; margin-bottom: 6svh; }
 .skill-stop {
-  width: 35%; min-height: 21svh; padding-block: 18px; --side: 1;
+  width: 33%; min-height: 19svh; padding-block: 18px; --side: 1;
   opacity: var(--reveal,1);
-  translate: calc(var(--side) * (1 - var(--reveal,1)) * 42px) 0;
+  translate: calc(var(--side) * (var(--arc,0) * 4vw - 2vw)) 0;
+  scale: calc(.94 + var(--reveal,1) * .06);
 }
 .skill-stop:nth-of-type(odd) { text-align: right; --side: -1; }
 .skill-stop:nth-of-type(even) { margin-left: auto; }
@@ -157,27 +158,26 @@ function About() {
 .skill-stop li { display: flex; align-items: center; gap: 6px; font: 500 15px/1.6 Poppins, sans-serif; color: #413c50; }
 .skill-stop svg { color: #7537d2; font-size: 20px; }
 @media (max-width: 760px) {
-  .journey .about-strands { width: 100%; height: 28svh; transform: translateY(calc(-29svh + var(--travel,0) * 4svh)) scale(calc(1 - var(--travel,0) * .24)); }
-  #toolkit { scroll-margin-top: 36svh; }
+  .journey .about-strands { width: 100%; height: 28svh; transform: translateY(calc(-25svh + var(--travel,0) * 5svh - var(--exit,0) * 10svh)) scale(1.46); }
+  #toolkit { scroll-margin-top: 39svh; }
   .journey .skill-stop { width: 94%; min-height: 27svh; }
   .journey .skill-stop:nth-of-type(odd) { text-align: left; }
   .journey .skill-stop:nth-of-type(odd) ul { justify-content: flex-start; }
   .journey .skill-stop:nth-of-type(even) { text-align: right; }
   .journey .skill-stop:nth-of-type(even) ul { justify-content: flex-end; }
   .journey .about-intro { margin-top: 0; }
-}
-@media (max-width: 760px) {
-  .journey .about-strands { translate: calc(var(--sway,0) * 13vw) calc(var(--lift,0) * 2svh); }
+  #toolkit { padding-bottom: 27svh; }
+  .journey .skill-stop { translate: calc(var(--side) * (1 - var(--reveal,1)) * 18px) 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .skill-stop { translate: none; }
-  .journey .about-strands { rotate: none; translate: calc(var(--sway,0) * 3vw) 0; }
+  .journey .skill-stop { translate: none; scale: none; }
 }
 @media (max-height: 450px), print {
-  .skill-stop { opacity: 1; translate: none; }
+  .journey .skill-stop, #root .journey .about-content { opacity: 1; translate: none; scale: none; }
   .journey .about-strands { transform: translateY(-26svh); translate: none; rotate: none; }
   .rainbow-stage { position: relative; }
 }
+#root .journey .about-content:focus-within { opacity: 1; }
       `}</style>
       <div className="rainbow-stage">
       <div className="about-background" aria-hidden="true">
@@ -282,10 +282,11 @@ function About() {
           </a>
         </div>
 
-        <button className="skill-scroll" onClick={() =>
+        <button className="skill-scroll" onClick={event => {
+          event.currentTarget.blur();
           document.getElementById('toolkit').scrollIntoView({
             behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-          })}>Scroll to skills ↓</button>
+          }); }}>Scroll to skills ↓</button>
       </section>
       <section id="toolkit" aria-labelledby="skills-title">
         <h2 id="skills-title">My skills</h2>
