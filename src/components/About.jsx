@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { MdHtml } from "react-icons/md";
 import { FaCss3, FaGithub, FaReact, FaAws, FaGitAlt, FaCode, FaLock, FaEnvelope,
   FaUpload, FaCogs, FaServer, FaDatabase, FaTachometerAlt, FaKey } from "react-icons/fa";
@@ -22,44 +23,144 @@ import { SiJsonwebtokens } from "react-icons/si";
 
 import { SiCplusplus, SiLua } from "react-icons/si";
 
-const skills = [
-  { name: "C++", icon: SiCplusplus },
-  { name: "Lua", icon: SiLua },
-  { name: "Node.js", icon: DiNodejs },
-  { name: "Express.js", icon: SiExpress },
-  { name: "REST API design", icon: FaServer },
-  { name: "bcrypt", icon: FaLock },
-  { name: "OAuth", icon: FaKey },
-  { name: "Nodemailer", icon: FaEnvelope },
-  { name: "Multer", icon: FaUpload },
-  { name: "MongoDB", icon: BiLogoMongodb },
-  { name: "PostgreSQL", icon: BiLogoPostgresql },
-  { name: "Mongoose", icon: FaDatabase },
-  { name: "Redis", icon: DiRedis },
-  { name: "Cloudinary", icon: SiCloudinary },
-  { name: "JWT", icon: SiJsonwebtokens },
-  { name: "Docker", icon: FaDocker  },
-  { name: "Postman", icon: SiPostman },
-  { name: "Render", icon: SiRender },
-  { name: "Vercel", icon: IoLogoVercel },
-  { name: "JavaScript", icon: IoLogoJavascript },
-  { name: "HTML", icon: MdHtml },
-  { name: "CSS", icon: FaCss3 },
-  { name: "Tailwind", icon: RiTailwindCssFill },
-  { name: "React.js", icon: FaReact },
-  { name: "AWS EC2", icon: FaAws },
-  { name: "AWS S3", icon: FaAws },
-  { name: "AWS RDS", icon: FaAws },
-  { name: "Artillery", icon: FaTachometerAlt },
-  { name: "dotenv", icon: FaCogs },
-  { name: "VS Code", icon: FaCode },
-  { name: "Git", icon: FaGitAlt },
-  { name: "GitHub", icon: FaGithub },
+const groups = [
+  { title: "Languages", skills: [
+      { name: "C++", icon: SiCplusplus },
+      { name: "Lua", icon: SiLua },
+      { name: "JavaScript", icon: IoLogoJavascript },
+  ] },
+  { title: "Backend", skills: [
+      { name: "Node.js", icon: DiNodejs },
+      { name: "Express.js", icon: SiExpress },
+      { name: "REST API design", icon: FaServer },
+      { name: "Nodemailer", icon: FaEnvelope },
+      { name: "Multer", icon: FaUpload },
+  ] },
+  { title: "Authentication", skills: [
+      { name: "bcrypt", icon: FaLock },
+      { name: "OAuth", icon: FaKey },
+      { name: "JWT", icon: SiJsonwebtokens },
+  ] },
+  { title: "Databases & caching", skills: [
+      { name: "MongoDB", icon: BiLogoMongodb },
+      { name: "PostgreSQL", icon: BiLogoPostgresql },
+      { name: "Mongoose", icon: FaDatabase },
+      { name: "Redis", icon: DiRedis },
+  ] },
+  { title: "Frontend", skills: [
+      { name: "HTML", icon: MdHtml },
+      { name: "CSS", icon: FaCss3 },
+      { name: "Tailwind", icon: RiTailwindCssFill },
+      { name: "React.js", icon: FaReact },
+  ] },
+  { title: "Cloud services", skills: [
+      { name: "AWS EC2", icon: FaAws },
+      { name: "AWS S3", icon: FaAws },
+      { name: "AWS RDS", icon: FaAws },
+      { name: "Cloudinary", icon: SiCloudinary },
+  ] },
+  { title: "Deployment & testing", skills: [
+      { name: "Docker", icon: FaDocker  },
+      { name: "Postman", icon: SiPostman },
+      { name: "Render", icon: SiRender },
+      { name: "Vercel", icon: IoLogoVercel },
+      { name: "Artillery", icon: FaTachometerAlt },
+  ] },
+  { title: "Developer tools", skills: [
+      { name: "dotenv", icon: FaCogs },
+      { name: "VS Code", icon: FaCode },
+      { name: "Git", icon: FaGitAlt },
+      { name: "GitHub", icon: FaGithub },
+  ] },
 ];
 
 function About() {
+  const scene = useRef(null);
+  useEffect(() => {
+    const root = scene.current;
+    const rows = [...root.querySelectorAll('.skill-stop')];
+    let frame;
+    function paint() {
+      frame = null;
+      const h = window.innerHeight;
+      const cutoff = window.innerWidth <= 760 ? .32 : .06;
+      const progress = Math.min(1, Math.max(0, -root.getBoundingClientRect().top / (h * .68)));
+      const positions = rows.map(row => {
+        const box = row.getBoundingClientRect();
+        return (box.top + box.height / 2) / h;
+      });
+      root.style.setProperty('--travel', progress);
+      rows.forEach((row, i) => {
+        const y = positions[i];
+        row.style.setProperty('--reveal', Math.max(0, Math.min(1, (1.04-y)*4, (y-cutoff)*6)));
+      });
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+    paint();
+    window.addEventListener('scroll', schedule, true);
+    window.addEventListener('resize', schedule);
+    const observer = new ResizeObserver(schedule);
+    observer.observe(root);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule, true);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
   return (
-    <main className="about">
+    <main ref={scene} className="about journey">
+      <style>{`
+.about.journey { overflow: clip; isolation: isolate; }
+.rainbow-stage { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; pointer-events: none; }
+.journey .about-strands {
+  display: block; inset: 0; margin: auto;
+  width: min(58vw, 700px); height: 36svh; opacity: 1;
+  mask-image: radial-gradient(ellipse, black 45%, transparent 72%);
+  transform: translateY(calc(-25svh + var(--travel,0) * 25svh)) scale(calc(1 - var(--travel,0) * .42));
+}
+#root .journey .about-content {
+  text-align: center; padding: max(175px, 41svh) 0 8svh; min-height: 100svh;
+}
+.journey .about-title-effect, .journey .about-intro { margin-inline: auto; }
+.journey .about-links { justify-content: center; }
+.skill-scroll { margin-top: 4svh; cursor: pointer; font: 600 20px 'Edu VIC WA NT Hand', cursive; color: #6333ad; }
+#toolkit {
+  position: relative; width: min(1120px, 92%); margin: auto;
+  padding-bottom: 34svh; scroll-margin-top: 90px; color: #171423;
+}
+#skills-title { text-align: center; font: 600 clamp(38px,5vw,72px)/1.2 'Edu VIC WA NT Hand', cursive; margin-bottom: 6svh; }
+.skill-stop {
+  width: 35%; min-height: 21svh; padding-block: 18px; --side: 1;
+  opacity: var(--reveal,1);
+  translate: calc(var(--side) * (1 - var(--reveal,1)) * 42px) 0;
+}
+.skill-stop:nth-of-type(odd) { text-align: right; --side: -1; }
+.skill-stop:nth-of-type(even) { margin-left: auto; }
+.skill-stop h3 { font: 600 clamp(24px,2.5vw,36px)/1.25 'Edu VIC WA NT Hand', cursive; margin-bottom: 12px; }
+.skill-stop ul { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.skill-stop:nth-of-type(odd) ul { justify-content: flex-end; }
+.skill-stop li { display: flex; align-items: center; gap: 6px; font: 500 15px/1.6 Poppins, sans-serif; color: #413c50; }
+.skill-stop svg { color: #7537d2; font-size: 20px; }
+@media (max-width: 760px) {
+  .journey .about-strands { width: 100%; height: 28svh; transform: translateY(-26svh) scale(calc(1 - var(--travel,0) * .24)); }
+  #toolkit { scroll-margin-top: 36svh; }
+  .journey .skill-stop { width: 94%; min-height: 27svh; }
+  .journey .skill-stop:nth-of-type(odd) { text-align: left; }
+  .journey .skill-stop:nth-of-type(odd) ul { justify-content: flex-start; }
+  .journey .skill-stop:nth-of-type(even) { text-align: right; }
+  .journey .skill-stop:nth-of-type(even) ul { justify-content: flex-end; }
+  .journey .about-intro { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 450px), print {
+  .skill-stop { opacity: 1; translate: none; }
+  .journey .about-strands { transform: translateY(-26svh); }
+  .rainbow-stage { position: relative; }
+}
+      `}</style>
+      <div className="rainbow-stage">
       <div className="about-background" aria-hidden="true">
         <DotField
           dotRadius={1.5}
@@ -99,6 +200,7 @@ function About() {
         />
       </div>
 
+      </div>
       <section className="about-content" aria-labelledby="about-title">
         <p className="about-label">मेरे बारे में</p>
         <div className="about-title-effect" id="about-title">
@@ -161,20 +263,23 @@ function About() {
           </a>
         </div>
 
-        <div className="skills-section">
-          <div className="skills-heading">
-            <p>Toolkit</p>
-            <h2>Skills I work with</h2>
-          </div>
-          <div className="skills-grid">
-            {skills.map(({ name, icon: Icon }) => (
-              <div className="skill-chip" key={name}>
-                <Icon aria-hidden="true" />
-                <span>{name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+        <button className="skill-scroll" onClick={() =>
+          document.getElementById('toolkit').scrollIntoView({
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+          })}>Scroll to skills ↓</button>
+      </section>
+      <section id="toolkit" aria-labelledby="skills-title">
+        <h2 id="skills-title">My skills</h2>
+        {groups.map(({ title, skills }) => (
+          <section className="skill-stop" key={title}>
+            <h3>{title}</h3>
+            <ul>
+              {skills.map(({ name, icon: Icon }) => (
+                <li key={name}><Icon aria-hidden="true" />{name}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </section>
     </main>
   );
