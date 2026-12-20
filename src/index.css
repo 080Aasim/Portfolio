@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single+Ink:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Hand:wght@400..700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -261,20 +261,20 @@
 #root .Home .poster-name,
 #root .Home .text-pressure-title,
 #root #pro {
-  font-family: "Bitcount Grid Single Ink", monospace !important;
+  font-family: "Edu VIC WA NT Hand", cursive !important;
 }
 #root .Home .poster-name {
-  font-weight: 750;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 #root #pro { font-weight: 600; }
 @media (min-width: 769px) {
   #root .Home .text-pressure-title {
-    font-size: clamp(24px, 3.35vw, 42px) !important;
-    line-height: 1.25 !important;
+    font-size: clamp(24px, 3.15vw, 38px) !important;
+    line-height: 1.5 !important;
   }
 }
 @media (max-width: 768px) {
-  #root .Home .poster-name { letter-spacing: 0; }
-  #root .Home .text-pressure-title { line-height: 1.25 !important; }
+  #root .Home .poster-name { font-size: min(26vw, 125px); line-height: 0.96; }
+  #root .Home .text-pressure-title { line-height: 1.5 !important; }
 }
