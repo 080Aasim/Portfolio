@@ -46,8 +46,11 @@ function Home() {
             speed={0.5}
             scrambleChars=".:"
           >
-            <p className=" text-black font-medium text-2xl mt-4">
-              Backend Engineer and MCA graduate with hands-on experience building scalable and secure RESTful APIs using Node.js, Express.js, MongoDB, PostgreSQL, and Redis. Experienced in designing systems with JWT authentication, role-based access control, caching, rate limiting, transactions, and payment integrations. Built and deployed backend projects.
+            <p
+              className="text-black font-medium text-2xl mt-4"
+              style={{ maxWidth: "31ch", marginInline: "auto", textAlign: "center" }}
+            >
+              I build secure APIs with Node.js, PostgreSQL, and Redis.
             </p>
             {/* <h1 className=" text-black">I’m Aasim, a Full Stack Developer.</h1> */}
           </ScrambledText>
