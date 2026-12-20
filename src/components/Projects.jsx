@@ -11,7 +11,34 @@ import leaderboardApiImage from "../assets/project5.png";
 import ElectionManagementSystemImage from "../assets/project6.png";
 import SmartLinkImage from "../assets/project8.png";
 
+const queueForgeImage = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#151329"/>
+    <g font-family="Arial, sans-serif">
+      <text x="42" y="80" fill="white" font-size="49" font-weight="700">QueueForge</text>
+      <text x="44" y="119" fill="#c6bbec" font-size="23">Distributed job processing</text>
+      <path d="M54 215H285 M285 215C380 215 352 171 440 171H570 M285 215C380 215 352 259 440 259H570" fill="none" stroke="#9984db" stroke-width="4"/>
+      <g fill="#b69bff">
+        <rect x="44" y="195" width="40" height="40" rx="9"/>
+        <rect x="105" y="195" width="40" height="40" rx="9"/>
+        <rect x="166" y="195" width="40" height="40" rx="9"/>
+        <circle cx="285" cy="215" r="12"/>
+      </g>
+      <g fill="#302858" stroke="#b69bff" stroke-width="2">
+        <rect x="434" y="143" width="162" height="56" rx="14"/>
+        <rect x="434" y="231" width="162" height="56" rx="14"/>
+      </g>
+      <g fill="white" font-size="22" text-anchor="middle">
+        <text x="515" y="179">Worker 1</text>
+        <text x="515" y="267">Worker 2</text>
+      </g>
+      <text x="44" y="324" fill="#9fe8ce" font-size="20">Node.js · Redis · PostgreSQL</text>
+    </g>
+  </svg>
+`);
+
 const projects = [
+  { title: "QueueForge API", image: queueForgeImage, url: "https://github.com/080Aasim/QueueForge" },
   { title: "Ledger API", image: leaderboardApiImage, url: "https://backend-ledger-1-g1yk.onrender.com/" },
   { title: "Leaderboard API", image: ledgerApiImage, url: "https://real-time-leaderboard-1.onrender.com/" },
   { title: "Election Management System API", image: ElectionManagementSystemImage, url: "https://election-management-system-kezo.onrender.com/" },
