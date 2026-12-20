@@ -12,7 +12,7 @@ function Footer() {
         ऊपर जाएँ
       </button>
       <div className="dlink" >
-        <NavLink className="flink" to="https://x.com/VanitasO8" target="_blank">
+        <NavLink className="flink" to="https://x.com/Aasim080" target="_blank">
           ट्विटर
         </NavLink>
         <NavLink
