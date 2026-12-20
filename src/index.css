@@ -154,3 +154,104 @@
     @apply font-sans;
     }
 }
+
+/* Keep navigation, content and contact links in flow on narrow screens. */
+@media (max-width: 768px) {
+  #root .main, #root .footer, .footer .dlink {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 16px;
+    padding: 4px 10px;
+  }
+  #root .main .left, #root .main .right {
+    width: auto;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 clamp(10px, 3vw, 22px);
+  }
+  .main a.link, .main a.nlink, .footer a.flink, .project a.pLinks {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  /* Use the measured label instead of the fixed-size canvas. */
+  .main .active span { font-size: inherit; visibility: visible; }
+  .main .active canvas { opacity: 0; max-width: 100%; }
+  .main .active { color: #6426ac; }
+  .footer .dlink { padding: 0; max-width: 100%; }
+  .footer a.flink { font-size: 0.9rem; }
+
+  .Home.overflow-hidden { min-height: 0; }
+  .Home > div:first-child {
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .Home .intro {
+    position: relative;
+    min-height: 0;
+    padding: 12px 16px 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 16px;
+  }
+  .intro .img, .intro .poster-name { grid-area: 1 / 1; }
+  .intro .img {
+    height: min(106vw, 52svh, 440px);
+    background-size: contain;
+    width: 100%;
+  }
+  .intro .poster-name {
+    position: relative;
+    inset: auto;
+    transform: none;
+    font-size: min(24vw, 140px);
+  }
+  .intro .text { min-width: 0; width: min(100%, 34rem); }
+  .intro .text > .flex { flex-wrap: wrap; gap: 4px 14px; }
+  .intro .resume-btn { padding: 10px 2px; white-space: nowrap; }
+  .intro .resume-btn span { font-size: clamp(1rem, 4.3vw, 1.25rem); }
+  .intro .main-line:empty { display: none; }
+
+  /* Allow natural word wrapping instead of breaking between animated glyphs. */
+  #root .scrambled-text-demo { margin: 0; }
+  #root .scrambled-text-demo p {
+    font: 500 1rem/1.55 Arial, sans-serif !important;
+    text-wrap: pretty;
+  }
+  .scrambled-text-demo p[aria-label] > * { display: none !important; }
+  .scrambled-text-demo p[aria-label]::before { content: attr(aria-label); }
+  #root .text-pressure-title {
+    display: block;
+    font-size: clamp(1.35rem, 6vw, 2rem) !important;
+    line-height: 1.2 !important;
+    transform: none !important;
+    text-wrap: balance;
+  }
+  #root .text-pressure-title span {
+    display: inline;
+    font-variation-settings: normal !important;
+    font-weight: 700;
+  }
+  .intro .text-pressure-title { padding: 14px 0; }
+  .about .about-content, #p .projects-section { padding-block: 32px 40px; }
+  .about .about-title-effect { height: auto; margin-bottom: 16px; }
+  .about .about-title-effect > div { height: auto !important; }
+  .about .about-intro { margin: 0 0 20px; }
+  .about .skills-section { padding: 14px; }
+  .about .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  #projects .About { flex-wrap: wrap; gap: 0 12px; padding: 10px 14px; }
+  #projects .About h2 { overflow-wrap: anywhere; }
+  #projects .project:hover { transform: none; scale: 1; }
+}
+
+@media (max-width: 480px) {
+  #root .main .left { width: 100%; justify-content: space-evenly; }
+  #root .main .right { gap: 24px; }
+  .main a.nlink { font-size: 0.9rem; color: #484052; }
+}
