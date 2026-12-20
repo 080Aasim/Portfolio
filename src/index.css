@@ -258,6 +258,8 @@
 }
 
 /* Portfolio display type. Share the handwritten face with the home summary. */
+#root .Home .resume-btn,
+#root .Home .resume-btn span,
 #root .Home .scrambled-text-demo p,
 #root .Home .poster-name,
 #root .Home .text-pressure-title,
