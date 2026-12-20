@@ -1,57 +1,78 @@
-import React from "react";
+import { useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
+import { FiMenu, FiX, FiArrowUpRight } from "react-icons/fi";
 import "./Navigation.css";
-import { PortfolioContext } from "../context/Portfolio";
 import { CanvasTextDemo } from "@/context/CanvasTextDemo";
 
-function Navigation() {
-  return (
-    <div className="main">
-      <div className="left">
-        <NavLink to="/" className="link" reloadDocument>
-          {({ isActive }) =>
-            isActive ? (
-              <CanvasTextDemo
-                text="मुखपृष्ठ"
-              />
-            ) : (
-              <span>मुखपृष्ठ</span>
-            )
-          }
-        </NavLink>
-        <NavLink to="/Projects" className="link" reloadDocument>
-          {({ isActive }) =>
-            isActive ? (
-              <CanvasTextDemo text="परियोजनाएँ" />
-            ) : (
-              <span>परियोजनाएँ</span>
-            )
-          }
-        </NavLink>
-        <NavLink to="/About" className="link" reloadDocument>
-          {({ isActive }) =>
-            isActive ? <CanvasTextDemo text="परिचय" /> : <span>परिचय</span>
-          }
-        </NavLink>
-      </div>
+const pages = [
+  ["/", "मुखपृष्ठ"],
+  ["/Projects", "परियोजनाएँ"],
+  ["/About", "परिचय"],
+];
+const profiles = [
+  ["https://github.com/080Aasim", "गिटहब"],
+  ["https://www.linkedin.com/in/aasim-akhtar-290b861a0/", "लिंक्डइन"],
+];
 
-      <div className="right">
-        <NavLink
-          className="nlink"
-          to="https://github.com/080Aasim"
-          target="_blank"
-        >
-          गिटहब
-        </NavLink>
-        <NavLink
-          className="nlink"
-          to="https://www.linkedin.com/in/aasim-akhtar-290b861a0/"
-          target="_blank"
-        >
-          लिंक्डइन
-        </NavLink>
-      </div>
-    </div>
+function Navigation() {
+  const drawer = useRef(null);
+  const closeMenu = () => drawer.current?.close();
+
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 768px)");
+    const onResize = () => { if (!mobile.matches) drawer.current?.close(); };
+    mobile.addEventListener("change", onResize);
+    return () => mobile.removeEventListener("change", onResize);
+  }, []);
+
+  return (
+    <>
+      <header className="mobile-bar">
+        <button type="button" aria-label="Open menu" aria-haspopup="dialog"
+          aria-controls="mobile-menu" onClick={() => drawer.current.showModal()}>
+          <FiMenu size={24} aria-hidden="true" />
+        </button>
+        AASIM
+      </header>
+      <dialog id="mobile-menu" className="mobile-drawer" ref={drawer}
+        aria-label="Navigation" onClick={(event) => {
+          if (event.target === event.currentTarget &&
+              event.clientX >= event.currentTarget.getBoundingClientRect().right) closeMenu();
+        }}>
+        <div className="drawer-head">
+          <button type="button" aria-label="Close menu" onClick={closeMenu}>
+            <FiX size={24} aria-hidden="true" />
+          </button>
+          AASIM
+        </div>
+        <nav aria-label="Mobile navigation">
+          {pages.map(([to, label]) => (
+            <NavLink key={to} to={to} onClick={closeMenu} reloadDocument>{label}</NavLink>
+          ))}
+          <div className="drawer-social">
+            {profiles.map(([url, label]) => (
+              <a key={url} href={url} target="_blank" rel="noreferrer" onClick={closeMenu}>
+                {label} <FiArrowUpRight aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </nav>
+      </dialog>
+      <nav className="main" aria-label="Main navigation">
+        <div className="left">
+          {pages.map(([to, label]) => (
+            <NavLink key={to} to={to} className="link" reloadDocument>
+              {({ isActive }) => isActive ? <CanvasTextDemo text={label} /> : <span>{label}</span>}
+            </NavLink>
+          ))}
+        </div>
+        <div className="right">
+          {profiles.map(([url, label]) => (
+            <a key={url} className="nlink" href={url} target="_blank" rel="noreferrer">{label}</a>
+          ))}
+        </div>
+      </nav>
+    </>
   );
 }
 
