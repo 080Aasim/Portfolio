@@ -1,7 +1,7 @@
 import { FaArrowTrendDown } from "react-icons/fa6";
 import DotField from "./DotField";
 import "./Projects.css";
-import ShinyText from "./ShinyText";
+import { FiArrowUpRight } from "react-icons/fi";
 import guestHouseImage from "../assets/project1.png";
 import catFactImage from "../assets/project2.png";
 import shoppingCartImage from "../assets/project3.png";
@@ -38,15 +38,15 @@ const queueForgeImage = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent
 `);
 
 const projects = [
-  { title: "QueueForge API", image: queueForgeImage, url: "https://github.com/080Aasim/QueueForge" },
-  { title: "Ledger API", image: leaderboardApiImage, url: "https://backend-ledger-1-g1yk.onrender.com/" },
-  { title: "Leaderboard API", image: ledgerApiImage, url: "https://real-time-leaderboard-1.onrender.com/" },
-  { title: "Election Management System API", image: ElectionManagementSystemImage, url: "https://election-management-system-kezo.onrender.com/" },
-  { title: "Ecommerce", image: ecommerceImage, url: "https://fullstack-frontend-sable-three.vercel.app/" },
-  { title: "Smart Link APi", image: SmartLinkImage, url: "https://smart-link-api-9al7.onrender.com/" },
-  { title: "Guest House", image: guestHouseImage, url: "https://080aasim.github.io/guestHouse/" },
-  { title: "Shopping Cart Demo", image: shoppingCartImage, url: "https://080aasim.github.io/shoppingCart/" },
-  { title: "Cat Fact Generator", image: catFactImage, url: "https://080aasim.github.io/catFact/" },
+  { category: "Distributed job processing", colors: ["#d3c7f5", "#faf4ff", "#9784cb"], title: "QueueForge API", image: queueForgeImage, url: "https://github.com/080Aasim/QueueForge" },
+  { category: "Double-entry accounting", colors: ["#b4d8cc", "#f4f7eb", "#689d91"], title: "Ledger API", image: leaderboardApiImage, url: "https://backend-ledger-1-g1yk.onrender.com/" },
+  { category: "Real-time rankings", colors: ["#b3c5ec", "#eef3ff", "#657eb6"], title: "Leaderboard API", image: ledgerApiImage, url: "https://real-time-leaderboard-1.onrender.com/" },
+  { category: "Voting platform", colors: ["#e1e6f1", "#fff", "#a6afc7"], title: "Election Management System API", image: ElectionManagementSystemImage, url: "https://election-management-system-kezo.onrender.com/" },
+  { category: "Online store", colors: ["#eedad2", "#fff7ec", "#c79480"], title: "Ecommerce", image: ecommerceImage, url: "https://fullstack-frontend-sable-three.vercel.app/" },
+  { category: "URL shortening & analytics", colors: ["#e4d9ee", "#fff8fd", "#ab98bf"], title: "Smart Link API", image: SmartLinkImage, url: "https://smart-link-api-9al7.onrender.com/" },
+  { category: "Hospitality website", colors: ["#dfd8ca", "#fff7ec", "#aea287"], title: "Guest House", image: guestHouseImage, url: "https://080aasim.github.io/guestHouse/" },
+  { category: "Shopping cart demo", colors: ["#c8dbe6", "#f1fbff", "#8faec6"], title: "Shopping Cart Demo", image: shoppingCartImage, url: "https://080aasim.github.io/shoppingCart/" },
+  { category: "Random facts app", colors: ["#f5d5a7", "#fff6da", "#d9a266"], title: "Cat Fact Generator", image: catFactImage, url: "https://080aasim.github.io/catFact/" },
 ];
 
 function Projects() {
@@ -65,20 +65,19 @@ function Projects() {
         </header>
 
         <div id="projects">
-          {projects.map((project) => (
-            <article className="project" key={project.title}>
-              <img className="project-image" src={project.image} alt={`${project.title} preview`} />
-              <div className="About">
-                <h2>{project.title}</h2>
-                {project.url ? (
-                  <a className="pLinks" href={project.url} target="_blank" rel="noreferrer">
-                    <ShinyText text="Click to visit" className="text-lg" speed={2} delay={0} color="#6b7280" shineColor="#000000" spread={120} direction="left" yoyo={false} pauseOnHover={false} disabled={false} />
-                  </a>
-                ) : (
-                  <span className="pLinks unavailable">Link coming soon</span>
-                )}
+          {projects.map(({ title, image, url, category, colors }) => (
+            <a className="work-card" key={title} href={url} target="_blank" rel="noreferrer">
+              <div className="work-cover" style={{
+                "--base": colors[0], "--light": colors[1], "--shade": colors[2]
+              }}>
+                <div className="work-art">
+                  <img src={image} alt="" />
+                </div>
+                <span className="work-arrow" aria-hidden="true"><FiArrowUpRight size={18} /></span>
               </div>
-            </article>
+              <h2>{title}</h2>
+              <p>{category}</p>
+            </a>
           ))}
         </div>
       </section>
