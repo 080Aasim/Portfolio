@@ -1,0 +1,26 @@
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  /* Keep whole words together while GSAP replaces individual glyphs. */
+  #root .scrambled-text-demo p[aria-label]::before { content: none; }
+  #root .scrambled-text-demo p[aria-label] > .scramble-word {
+    display: inline-block !important;
+    white-space: nowrap;
+  }
+  #root .scrambled-text-demo p[aria-label] > br { display: inline !important; }
+
+  /* Keep a stable advance width so the headline does not reflow on touch. */
+  #root .text-pressure-title span[data-char] {
+    position: relative;
+    top: var(--lift, 0px);
+    font-variation-settings: "wght" var(--weight, 650), "wdth" 92 !important;
+    font-weight: var(--weight, 650);
+  }
+  .about .about-title-effect .text-pressure-title { padding-block: 6px; }
+  #root .about .about-strands {
+    display: block;
+    width: 100%;
+    height: min(42vh, 360px);
+    inset: 130px 0 auto;
+    opacity: 0.48;
+  }
+  .mobile-drawer .active span { font-size: 1.15rem; }
+}

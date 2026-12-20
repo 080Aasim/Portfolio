@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { FiMenu, FiX, FiArrowUpRight } from "react-icons/fi";
 import "./Navigation.css";
+import "./MobileMotion.css";
 import { CanvasTextDemo } from "@/context/CanvasTextDemo";
 
 const pages = [
@@ -15,6 +16,7 @@ const profiles = [
 ];
 
 function Navigation() {
+  const [showCanvas, setShowCanvas] = useState(false);
   const drawer = useRef(null);
   const closeMenu = () => drawer.current?.close();
 
@@ -29,13 +31,16 @@ function Navigation() {
     <>
       <header className="mobile-bar">
         <button type="button" aria-label="Open menu" aria-haspopup="dialog"
-          aria-controls="mobile-menu" onClick={() => drawer.current.showModal()}>
+          aria-controls="mobile-menu" onClick={() => {
+            drawer.current.showModal();
+            setShowCanvas(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+          }}>
           <FiMenu size={24} aria-hidden="true" />
         </button>
         AASIM
       </header>
       <dialog id="mobile-menu" className="mobile-drawer" ref={drawer}
-        aria-label="Navigation" onClick={(event) => {
+        onClose={() => setShowCanvas(false)} aria-label="Navigation" onClick={(event) => {
           if (event.target === event.currentTarget &&
               event.clientX >= event.currentTarget.getBoundingClientRect().right) closeMenu();
         }}>
@@ -47,7 +52,10 @@ function Navigation() {
         </div>
         <nav aria-label="Mobile navigation">
           {pages.map(([to, label]) => (
-            <NavLink key={to} to={to} onClick={closeMenu} reloadDocument>{label}</NavLink>
+            <NavLink key={to} to={to} onClick={closeMenu} reloadDocument>
+              {({ isActive }) => isActive && showCanvas
+                ? <CanvasTextDemo text={label} /> : label}
+            </NavLink>
           ))}
           <div className="drawer-social">
             {profiles.map(([url, label]) => (

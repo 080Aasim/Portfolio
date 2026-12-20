@@ -48,6 +48,7 @@ const TextPressure = ({
   const titleRef = useRef(null);
   const spansRef = useRef([]);
 
+  const lastTouch = useRef(-Infinity);
   const mouseRef = useRef({ x: 0, y: 0 });
   const cursorRef = useRef({ x: 0, y: 0 });
 
@@ -63,12 +64,14 @@ const TextPressure = ({
       cursorRef.current.y = e.clientY;
     };
     const handleTouchMove = e => {
+      lastTouch.current = performance.now();
       const t = e.touches[0];
       cursorRef.current.x = t.clientX;
       cursorRef.current.y = t.clientY;
     };
 
     window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('touchstart', handleTouchMove, { passive: true });
     window.addEventListener('touchmove', handleTouchMove, { passive: true });
 
     if (containerRef.current) {
@@ -81,6 +84,7 @@ const TextPressure = ({
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('touchstart', handleTouchMove);
       window.removeEventListener('touchmove', handleTouchMove);
     };
   }, []);
@@ -117,6 +121,7 @@ const TextPressure = ({
   }, [setSize]);
 
   useEffect(() => {
+    const mobile = window.matchMedia('(max-width: 768px) and (prefers-reduced-motion: no-preference)');
     let rafId;
     const animate = () => {
       mouseRef.current.x += (cursorRef.current.x - mouseRef.current.x) / 15;
@@ -126,7 +131,15 @@ const TextPressure = ({
         const titleRect = titleRef.current.getBoundingClientRect();
         const maxDist = titleRect.width / 2;
 
-        spansRef.current.forEach(span => {
+        const now = performance.now();
+        const sweep = 0.5 - 0.5 * Math.cos(now / 920);
+        spansRef.current.forEach((span, i) => {
+          if (mobile.matches && span && now - lastTouch.current > 1700) {
+            const strength = Math.max(0, 1 - Math.abs(sweep - i / spansRef.current.length) * 3);
+            span.style.setProperty('--lift', (-3 * strength).toFixed(2) + 'px');
+            span.style.setProperty('--weight', Math.round(450 + 420 * strength));
+            return;
+          }
           if (!span) return;
 
           const rect = span.getBoundingClientRect();
@@ -137,6 +150,12 @@ const TextPressure = ({
 
           const d = dist(mouseRef.current, charCenter);
 
+          if (mobile.matches) {
+            const strength = Math.max(0, 1 - d / 95);
+            span.style.setProperty('--lift', (-4 * strength).toFixed(2) + 'px');
+            span.style.setProperty('--weight', Math.round(450 + 420 * strength));
+            return;
+          }
           const wdth = width ? Math.floor(getAttr(d, maxDist, 5, 200)) : 100;
           const wght = weight ? Math.floor(getAttr(d, maxDist, 100, 900)) : 400;
           const italVal = italic ? getAttr(d, maxDist, 0, 1).toFixed(2) : 0;

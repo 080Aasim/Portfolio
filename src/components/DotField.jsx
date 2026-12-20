@@ -112,7 +112,10 @@ const DotField = memo(
         dotsRef.current = dots;
       }
 
+      const mobileMotion = window.matchMedia('(max-width: 768px) and (prefers-reduced-motion: no-preference)');
+      let lastInput = -Infinity;
       function onMouseMove(e) {
+        lastInput = performance.now();
         const rect = canvas.parentElement.getBoundingClientRect();
         mouseRef.current.x = e.clientX - rect.left;
         mouseRef.current.y = e.clientY - rect.top;
@@ -140,6 +143,12 @@ const DotField = memo(
         const { w, h } = sizeRef.current;
         const p = propsRef.current;
         const len = dots.length;
+        const now = performance.now();
+        if (mobileMotion.matches && now - lastInput > 1600) {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          m.x = w * (0.5 + 0.4 * Math.sin(now / 1200));
+          m.y = innerHeight * (0.44 + 0.26 * Math.cos(now / 1600)) - rect.top;
+        }
         const t = frameCount * 0.02;
 
         const targetEngagement = Math.min(m.speed / 5, 1);
@@ -232,7 +241,8 @@ const DotField = memo(
 
       doResize();
       window.addEventListener("resize", resize);
-      window.addEventListener("mousemove", onMouseMove, { passive: true });
+      window.addEventListener("pointerdown", onMouseMove, { passive: true });
+      window.addEventListener("pointermove", onMouseMove, { passive: true });
       rafRef.current = requestAnimationFrame(tick);
 
       rebuildRef.current = () => {
@@ -245,7 +255,8 @@ const DotField = memo(
         clearInterval(speedInterval);
         clearTimeout(resizeTimer);
         window.removeEventListener("resize", resize);
-        window.removeEventListener("mousemove", onMouseMove);
+        window.removeEventListener("pointerdown", onMouseMove);
+        window.removeEventListener("pointermove", onMouseMove);
       };
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);

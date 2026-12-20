@@ -20,7 +20,8 @@ const ScrambledText = ({
     if (!rootRef.current) return;
 
     const split = SplitText.create(rootRef.current.querySelector('p'), {
-      type: 'chars',
+      type: 'words,chars',
+      wordsClass: 'scramble-word',
       charsClass: 'inline-block will-change-transform'
     });
 
@@ -57,10 +58,24 @@ const ScrambledText = ({
     };
 
     const el = rootRef.current;
+    const motion = window.matchMedia('(max-width: 768px) and (prefers-reduced-motion: no-preference)');
+    const play = () => {
+      if (!motion.matches) return;
+      split.chars.forEach((c, i) => gsap.to(c, {
+        overwrite: true, delay: 0.18 + i * 0.009, duration: 0.38,
+        scrambleText: { text: c.dataset.content, chars: scrambleChars, speed }
+      }));
+    };
+    play();
+    motion.addEventListener('change', play);
+    el.addEventListener('pointerdown', handleMove, { passive: true });
     el.addEventListener('pointermove', handleMove);
 
     return () => {
       el.removeEventListener('pointermove', handleMove);
+      motion.removeEventListener('change', play);
+      el.removeEventListener('pointerdown', handleMove);
+      gsap.killTweensOf(split.chars);
       split.revert();
     };
   }, [radius, duration, speed, scrambleChars]);
