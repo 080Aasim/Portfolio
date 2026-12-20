@@ -1,87 +1,113 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { FiMenu, FiX, FiArrowUpRight } from "react-icons/fi";
+import { FiArrowUpRight } from "react-icons/fi";
 import "./Navigation.css";
 import "./MobileMotion.css";
-import { CanvasTextDemo } from "@/context/CanvasTextDemo";
 
-const pages = [
+const links = [
   ["/", "मुखपृष्ठ"],
-  ["/Projects", "परियोजनाएँ"],
   ["/About", "परिचय"],
-];
-const profiles = [
+  ["/Projects", "परियोजनाएँ"],
   ["https://github.com/080Aasim", "गिटहब"],
   ["https://www.linkedin.com/in/aasim-akhtar-290b861a0/", "लिंक्डइन"],
 ];
+const email = "mailto:aasim9155@gmail.com";
+const clock = new Intl.DateTimeFormat("en-GB", {
+  weekday: "short", day: "numeric", month: "short", hour: "2-digit",
+  minute: "2-digit", timeZone: "Asia/Kolkata",
+});
 
-function Navigation() {
-  const [showCanvas, setShowCanvas] = useState(false);
-  const drawer = useRef(null);
-  const closeMenu = () => drawer.current?.close();
-
+function LocalTime() {
+  const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    const mobile = window.matchMedia("(max-width: 768px)");
-    const onResize = () => { if (!mobile.matches) drawer.current?.close(); };
-    mobile.addEventListener("change", onResize);
-    return () => mobile.removeEventListener("change", onResize);
+    const timer = setInterval(() => setNow(new Date()), 10000);
+    return () => clearInterval(timer);
   }, []);
+  return <time className="aa-time" dateTime={now.toISOString()}>{clock.format(now)} IST</time>;
+}
 
+// Animate whole grapheme clusters so Hindi vowel signs stay attached.
+const segmenter = typeof Intl.Segmenter === "function"
+  ? new Intl.Segmenter("hi", { granularity: "grapheme" }) : null;
+function RollingLabel({ text }) {
+  const parts = segmenter ? Array.from(segmenter.segment(text), s => s.segment) : [text];
   return (
-    <>
-      <header className="mobile-bar">
-        <button type="button" aria-label="Open menu" aria-haspopup="dialog"
-          aria-controls="mobile-menu" onClick={() => {
-            drawer.current.showModal();
-            setShowCanvas(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-          }}>
-          <FiMenu size={24} aria-hidden="true" />
-        </button>
-        AASIM
-      </header>
-      <dialog id="mobile-menu" className="mobile-drawer" ref={drawer}
-        onClose={() => setShowCanvas(false)} aria-label="Navigation" onClick={(event) => {
-          if (event.target === event.currentTarget &&
-              event.clientX >= event.currentTarget.getBoundingClientRect().right) closeMenu();
-        }}>
-        <div className="drawer-head">
-          <button type="button" aria-label="Close menu" onClick={closeMenu}>
-            <FiX size={24} aria-hidden="true" />
-          </button>
-          AASIM
-        </div>
-        <nav aria-label="Mobile navigation">
-          {pages.map(([to, label]) => (
-            <NavLink key={to} to={to} onClick={closeMenu} reloadDocument>
-              {({ isActive }) => isActive && showCanvas
-                ? <CanvasTextDemo text={label} /> : label}
-            </NavLink>
-          ))}
-          <div className="drawer-social">
-            {profiles.map(([url, label]) => (
-              <a key={url} href={url} target="_blank" rel="noreferrer" onClick={closeMenu}>
-                {label} <FiArrowUpRight aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-        </nav>
-      </dialog>
-      <nav className="main" aria-label="Main navigation">
-        <div className="left">
-          {pages.map(([to, label]) => (
-            <NavLink key={to} to={to} className="link" reloadDocument>
-              {({ isActive }) => isActive ? <CanvasTextDemo text={label} /> : <span>{label}</span>}
-            </NavLink>
-          ))}
-        </div>
-        <div className="right">
-          {profiles.map(([url, label]) => (
-            <a key={url} className="nlink" href={url} target="_blank" rel="noreferrer">{label}</a>
-          ))}
-        </div>
-      </nav>
-    </>
+    <span className="aa-roll" aria-hidden="true">
+      {parts.map((part, i) => (
+        <span key={i} data-copy={part} style={{ transitionDelay: i * 25 + "ms" }}>{part}</span>
+      ))}
+    </span>
   );
 }
 
-export default Navigation;
+function Contact() {
+  return <a className="aa-contact" href={email} aria-label="संपर्क करें">
+    <RollingLabel text="संपर्क करें" /><FiArrowUpRight aria-hidden="true" />
+  </a>;
+}
+
+export default function Navigation() {
+  const [open, setOpen] = useState(false);
+  const [glass, setGlass] = useState(false);
+  const bar = useRef(null);
+  const toggle = useRef(null);
+
+  useEffect(() => {
+    const sync = () => setGlass(Math.max(window.scrollY, document.body.scrollTop) > 8);
+    const desktop = window.matchMedia("(min-width: 961px)");
+    const close = () => setOpen(false);
+    sync();
+    document.addEventListener("scroll", sync, true);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.removeEventListener("scroll", sync, true);
+      desktop.removeEventListener("change", close);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const outside = e => { if (!bar.current?.contains(e.target)) setOpen(false); };
+    const escape = e => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  return (
+    <header ref={bar} className="aa-bar" data-glass={glass} data-open={open}>
+      <nav className="aa-nav" aria-label="Main navigation">
+        <NavLink className="aa-sign" aria-label="Aasim, home" to="/" reloadDocument>aa.</NavLink>
+        <button type="button" ref={toggle} className="aa-toggle" aria-controls="aa-links"
+          aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen(value => !value)}><span /><span /></button>
+        <div id="aa-links" onClick={() => setOpen(false)}>
+          {links.map(([url, label], i) => {
+            const content = <><sup aria-hidden="true">{i + 1}</sup><RollingLabel text={label} /></>;
+            return url.startsWith("/") ? (
+              <NavLink key={url} to={url} aria-label={label} reloadDocument>{content}</NavLink>
+            ) : (
+              <a key={url} href={url} aria-label={label} target="_blank" rel="noreferrer">{content}</a>
+            );
+          })}
+          <Contact />
+        </div>
+      </nav>
+      <div className="aa-info">
+        <LocalTime />
+        <span className="aa-location"><i aria-hidden="true" />Noida, India</span>
+        <Contact />
+      </div>
+    </header>
+  );
+}
