@@ -104,3 +104,85 @@
     gap: 8px
   }
 }
+
+.mobile-bar { display: none; }
+
+@media (max-width: 768px) {
+  /* Let short pages fill the visible viewport without pinning the footer. */
+  #root { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+  #root > .Home, #root > #p, #root > .about { flex: 1 0 auto; min-height: 0; }
+  #root > .footer { margin-top: auto; padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+  #root > .mobile-bar ~ .main { display: none; }
+  .mobile-bar, .drawer-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+    padding: 8px 16px;
+    border-bottom: 1px solid #e5e1ec;
+    background: white;
+    font: 700 1rem/1.4 Arial, sans-serif;
+    letter-spacing: .08em;
+    color: #201831;
+  }
+  .mobile-bar button, .drawer-head button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #f3edff;
+    color: #6426ac;
+    cursor: pointer;
+  }
+  body:has(.mobile-drawer[open]) { overflow: hidden; }
+  dialog.mobile-drawer {
+    position: fixed;
+    inset: 0 auto 0 0;
+    margin: 0;
+    padding: 0 0 env(safe-area-inset-bottom);
+    border: none;
+    width: 70vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+    color: #201831;
+    box-shadow: 10px 0 40px #19082e24;
+    transform: translateX(-100%);
+    transition: transform 260ms ease;
+    transition: transform 260ms ease, display 260ms allow-discrete, overlay 260ms allow-discrete;
+  }
+  .mobile-drawer::backdrop {
+    background: rgb(20 12 38 / 30%);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    opacity: 0;
+    transition: opacity 260ms, display 260ms allow-discrete, overlay 260ms allow-discrete;
+  }
+  dialog.mobile-drawer[open] { transform: translateX(0); }
+  .mobile-drawer[open]::backdrop { opacity: 1; }
+  @starting-style {
+    dialog.mobile-drawer[open] { transform: translateX(-100%); }
+    .mobile-drawer[open]::backdrop { opacity: 0; }
+  }
+  .mobile-drawer nav { padding: 18px 12px; }
+  .mobile-drawer a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font: 500 1.1rem/1.5 'Noto Sans Devanagari', sans-serif;
+    text-decoration: none;
+    color: inherit;
+  }
+  .mobile-drawer a.active { background: #f3edff; color: #6426ac; font-weight: 700; }
+  .drawer-social { margin-top: 16px; padding-top: 16px; border-top: 1px solid #e5e1ec; }
+  @media (prefers-reduced-motion: reduce) {
+    dialog.mobile-drawer, .mobile-drawer::backdrop { transition: none; }
+  }
+}
