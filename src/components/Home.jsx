@@ -2,7 +2,6 @@ import DotField from "./DotField";
 import "./Home.css";
 import TextPressure from "./TextPressure";
 import ScrambledText from "./ScrambledText";
-import ShinyText from "./ShinyText";
 
 function Home() {
   return (
@@ -84,48 +83,6 @@ function Home() {
             />
           </div>
           <h1 className="main-line"></h1>
-          <div className="flex gap-4 items-center justify-center ">
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="resume-btn"
-            >
-              <ShinyText
-                text="View Resume"
-                className="text-2xl font-serif max-[480px]:text-lg"
-                speed={2}
-                delay={0}
-                color="#6b7280"
-                shineColor="#000000"
-                spread={120}
-                direction="left"
-                yoyo={false}
-                pauseOnHover={false}
-                disabled={false}
-              />
-            </a>
-
-            <a
-              href="/resume.pdf"
-              download="Aasim-Akhtar-Resume.pdf"
-              className="resume-btn"
-            >
-              <ShinyText
-                text="Download Resume"
-                className="text-2xl font-serif max-[480px]:text-lg"
-                speed={2}
-                delay={0}
-                color="#6b7280"
-                shineColor="#000000"
-                spread={120}
-                direction="left"
-                yoyo={false}
-                pauseOnHover={false}
-                disabled={false}
-              />
-            </a>
-          </div>
         </div>
       </div>
     </div>
