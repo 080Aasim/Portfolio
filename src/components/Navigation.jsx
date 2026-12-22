@@ -11,7 +11,7 @@ const links = [
   ["https://github.com/080Aasim", "गिटहब"],
   ["https://www.linkedin.com/in/aasim-akhtar-290b861a0/", "लिंक्डइन"],
 ];
-const email = "mailto:aasim9155@gmail.com";
+const gmailCompose = "https://mail.google.com/mail/?view=cm&fs=1&to=aasim9155%40gmail.com";
 const clock = new Intl.DateTimeFormat("en-GB", {
   weekday: "short", day: "numeric", month: "short", hour: "2-digit",
   minute: "2-digit", timeZone: "Asia/Kolkata",
@@ -41,7 +41,7 @@ function RollingLabel({ text }) {
 }
 
 function Contact() {
-  return <a className="aa-contact" href={email} aria-label="संपर्क करें">
+  return <a className="aa-contact" href={gmailCompose} target="_blank" rel="noopener noreferrer" aria-label="संपर्क करें">
     <RollingLabel text="संपर्क करें" /><FiArrowUpRight aria-hidden="true" />
   </a>;
 }
