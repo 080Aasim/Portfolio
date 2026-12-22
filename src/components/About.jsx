@@ -284,13 +284,6 @@ function About() {
           >
             GitHub <span>↗</span>
           </a>
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Resume <span>↗</span>
-          </a>
         </div>
 
         <button className="skill-scroll" onClick={event => {
